@@ -20,7 +20,16 @@ class EmployeeForm extends React.Component {
 
   handleSubmit = (event) => {
     event.preventDefault();
-    console.log(this.state);
+
+    const newEmployee = {
+      EmployeeId: Date.now(),
+      name: this.state.name,
+      email: this.state.email,
+      title: this.state.title,
+      department: this.state.department
+    };
+
+    this.props.addEmployee(newEmployee);
 
     this.setState({
       name: '',

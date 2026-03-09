@@ -36,3 +36,34 @@
     transform: rotate(360deg);
   }
 }
+.employee-list {
+  width: 50%;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.employee-list h1 {
+  text-align: center;
+}
+
+.employee-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.employee-list li {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.employee-list li:last-child {
+  border-bottom: none;
+}
+
+.employee-list a {
+  text-decoration: none;
+  color: black;
+}
