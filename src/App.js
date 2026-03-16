@@ -1,26 +1,21 @@
-import React, { useState, useEffect } from 'react';
-import EmployeeList from "./EmployeeList";
-import EmployeeForm from './components/EmployeeForm';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import AddEmployee from "./pages/AddEmployee";
+import Employees from "./pages/Employees";
+import About from "./pages/About";
 
 function App() {
-  const [employees, setEmployees] = useState(() => {
-    const savedEmployees = localStorage.getItem("employees");
-    return savedEmployees ? JSON.parse(savedEmployees) : [];
-  });
-
-  useEffect(() => {
-    localStorage.setItem("employees", JSON.stringify(employees));
-  }, [employees]);
-
-  const addEmployee = (employee) => {
-    setEmployees([...employees, employee]);
-  };
-
   return (
-    <div>
-      <EmployeeForm addEmployee={addEmployee} />
-      <EmployeeList employees={employees} />
-    </div>
+    <Router>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/add" element={<AddEmployee />} />
+        <Route path="/employees" element={<Employees />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </Router>
   );
 }
 

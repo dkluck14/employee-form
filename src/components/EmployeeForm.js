@@ -1,86 +1,82 @@
-import React from 'react';
-import '../EmployeeForm.css';
+import { useState } from "react";
+import "../EmployeeForm.css";
 
-class EmployeeForm extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      name: '',
-      email: '',
-      title: '',
-      department: ''
-    };
-  }
+function EmployeeForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [title, setTitle] = useState("");
+  const [department, setDepartment] = useState("");
 
-  handleChange = (event) => {
-    this.setState({
-      [event.target.name]: event.target.value
-    });
-  };
-
-  handleSubmit = (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
 
     const newEmployee = {
       EmployeeId: Date.now(),
-      name: this.state.name,
-      email: this.state.email,
-      title: this.state.title,
-      department: this.state.department
+      name,
+      email,
+      title,
+      department
     };
 
-    this.props.addEmployee(newEmployee);
+    const existingEmployees =
+      JSON.parse(localStorage.getItem("employees")) || [];
 
-    this.setState({
-      name: '',
-      email: '',
-      title: '',
-      department: ''
-    });
+    const updatedEmployees = [...existingEmployees, newEmployee];
+
+    localStorage.setItem("employees", JSON.stringify(updatedEmployees));
+
+    setName("");
+    setEmail("");
+    setTitle("");
+    setDepartment("");
+
+    alert("Employee added successfully!");
   };
 
-  render() {
-    return (
-      <div className="employee-form">
-        <h2>New Employee Form</h2>
-        <form onSubmit={this.handleSubmit}>
-          <input
-            type="text"
-            name="name"
-            placeholder="Employee Name"
-            value={this.state.name}
-            onChange={this.handleChange}
-          />
+  return (
+    <div className="employee-form">
+      <h2>New Employee Form</h2>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="name"
+          placeholder="Employee Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+        />
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={this.state.email}
-            onChange={this.handleChange}
-          />
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
 
-          <input
-            type="text"
-            name="title"
-            placeholder="Job Title"
-            value={this.state.title}
-            onChange={this.handleChange}
-          />
+        <input
+          type="text"
+          name="title"
+          placeholder="Job Title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
+        />
 
-          <input
-            type="text"
-            name="department"
-            placeholder="Department"
-            value={this.state.department}
-            onChange={this.handleChange}
-          />
+        <input
+          type="text"
+          name="department"
+          placeholder="Department"
+          value={department}
+          onChange={(e) => setDepartment(e.target.value)}
+          required
+        />
 
-          <button type="submit">Add Employee</button>
-        </form>
-      </div>
-    );
-  }
+        <button type="submit">Add Employee</button>
+      </form>
+    </div>
+  );
 }
 
 export default EmployeeForm;
